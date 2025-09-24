@@ -1,0 +1,19 @@
+﻿1.        Use AES_pip.bat to install pycryptodome.
+
+
+2.        make sure you have tcp_by_size in the project folder.
+
+
+3.        Import the functions from TCP_AES like this:
+        from TCP_AES import send_with_AES, recv_with_AES
+        
+4.        read the notes 
+
+
+5.        Enjoy!
+
+
+Notes:
+1.        The functions are ment to be used insted of the tcp_by_size functions, not with them.
+2.        The key and iv must be the same when encrypting and decrypting.
+3.        The data, key and iv can be inputed into the functions as strings, bytes or bytearrays.

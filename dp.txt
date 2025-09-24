@@ -1,0 +1,18 @@
+from Crypto.PublicKey import DH
+from Crypto.Random import get_random_bytes
+from Crypto.Protocol.KDF import scrypt
+
+params1 = DH.generate.parameters()
+private_key1 = params1.generate_private_key()
+public_key1 = private_key1.public_key()
+
+params2 = DH.generate.parameters()
+private_key2 = params2.generate_private_key()
+public_key2 = private_key2.public_key()
+
+shared_key1 = private_key1.exchange(public_key2)
+shared_key2 = private_key2.exchange(public_key1)
+
+assert shared_key1 == shared_key2
+
+print("The Key", shared_key1.hex())
